@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudySphere – a student learning resource platform with notes, tutorials, courses, multimedia and academic announcements." />
+  <title>StudySphere | Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Site header with the logo and the main menu -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <div class="brand-text">
+          <h1>StudySphere</h1>
+          <p>Your student learning resource platform</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#media">Media Library</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: short welcome message plus one photo -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h2>Learn smarter, not harder</h2>
+        <p>
+          StudySphere brings lecture notes, past papers, video tutorials and peer
+          study sessions together in one place, so you spend less time searching
+          and more time actually learning.
+        </p>
+        <a class="btn" href="#resources">Browse resources</a>
+        <a class="btn btn-outline" href="#courses">Explore courses</a>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="images/hero-students.jpg"
+             alt="Three students studying together at a table with laptops and notebooks" />
+        <figcaption>Peer study sessions run every Wednesday in the Learning Commons.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Two column area: content on the left, sidebar on the right -->
+    <div class="layout">
+
+      <div class="layout-main">
+
+        <!-- Resource cards. The first card spans two columns. -->
+        <section id="resources" class="section">
+          <h2>Learning Resources</h2>
+          <p class="section-intro">
+            Curated materials organised by topic. Every resource is reviewed by a
+            student tutor before it is published.
+          </p>
+
+          <div class="card-grid">
+
+            <article class="card card--wide">
+              <img src="images/exam-prep.jpg"
+                   alt="Open revision timetable and textbooks laid out on a desk" />
+              <div class="card-body">
+                <h3>Featured: Exam Preparation Toolkit</h3>
+                <p>A complete revision pack to help you plan, practise and stay calm.</p>
+                <ul>
+                  <li>Printable weekly revision planner</li>
+                  <li>Active-recall question banks</li>
+                  <li>Checklists for every module</li>
+                </ul>
+                <a class="card-link" href="#">Open the toolkit &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="images/notes.jpg"
+                   alt="Handwritten lecture notes in a spiral notebook beside a pencil" />
+              <h3>Lecture Notes Library</h3>
+              <p>Notes from first and second year modules, sorted by week.</p>
+              <ul>
+                <li>Computer Science</li>
+                <li>Business Studies</li>
+                <li>Mathematics</li>
+              </ul>
+              <a class="card-link" href="#">Browse notes &rarr;</a>
+            </article>
+
+            <article class="card">
+              <img src="images/tutorials.jpg"
+                   alt="A laptop screen showing a programming tutorial with code" />
+              <h3>Video Tutorials</h3>
+              <p>Short, focused walkthroughs recorded by tutors and senior students.</p>
+              <ul>
+                <li>HTML and CSS fundamentals</li>
+                <li>Study skills and note taking</li>
+                <li>Referencing and academic writing</li>
+              </ul>
+              <a class="card-link" href="#media">Watch tutorials &rarr;</a>
+            </article>
+
+            <article class="card">
+              <img src="images/past-papers.jpg"
+                   alt="Stack of past examination papers with a calculator on top" />
+              <h3>Past Papers and Solutions</h3>
+              <p>Five years of past papers with worked solutions and mark schemes.</p>
+              <ul>
+                <li>Semester 1 and 2 papers</li>
+                <li>Mock exams with timers</li>
+                <li>Common mistakes explained</li>
+              </ul>
+              <a class="card-link" href="#">Download papers &rarr;</a>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Course list built with a flex row for each course -->
+        <section id="courses" class="section">
+          <h2>Popular Courses This Semester</h2>
+          <p class="section-intro">
+            Each course includes readings, weekly tasks and a discussion forum.
+          </p>
+
+          <ul class="course-list">
+            <li class="course">
+              <div class="course-info">
+                <strong>CS101 - Web Development Fundamentals</strong>
+                <span>12 modules, beginner friendly</span>
+              </div>
+              <span class="badge">Beginner</span>
+            </li>
+            <li class="course">
+              <div class="course-info">
+                <strong>MA204 - Statistics for Research</strong>
+                <span>9 modules, includes datasets</span>
+              </div>
+              <span class="badge">Intermediate</span>
+            </li>
+            <li class="course">
+              <div class="course-info">
+                <strong>EN110 - Academic Writing</strong>
+                <span>8 modules, portfolio assessed</span>
+              </div>
+              <span class="badge">All levels</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Video and audio players side by side -->
+        <section id="media" class="section">
+          <h2>Media Library</h2>
+          <p class="section-intro">
+            Watch and listen on any device. Both players below work with keyboard controls.
+          </p>
+
+          <div class="media-row">
+
+            <figure class="media-item">
+              <video controls preload="metadata">
+                <source src="media/study-tips.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+                <a href="media/study-tips.mp4">Download the video</a> instead.
+              </video>
+              <figcaption>
+                Video: five evidence based study techniques explained in four minutes.
+              </figcaption>
+            </figure>
+
+            <div class="media-item">
+  <h3>StudySphere Welcome Audio</h3>
+  <p>A quick audio message for new students.</p>
+  <audio controls preload="metadata">
+    <source src="media/podcast-ep1.mp3" type="audio/mpeg" />
+  </audio>
+</div>
+
+          </div>
+        </section>
+
+        <!-- Short dated announcements -->
+        <section id="announcements" class="section">
+          <h2>Announcements</h2>
+
+          <article class="announcement">
+            <time datetime="2025-02-10">10 February</time>
+            <h3>Revision workshops start next Monday</h3>
+            <p>Book a free seat at the exam preparation workshop in Room B2.</p>
+          </article>
+
+          <article class="announcement">
+            <time datetime="2025-02-04">4 February</time>
+            <h3>New past papers uploaded</h3>
+            <p>Semester 2 papers for all first year modules are now in the library.</p>
+          </article>
+
+          <article class="announcement">
+            <time datetime="2025-01-28">28 January</time>
+            <h3>Peer tutoring applications open</h3>
+            <p>Second and third year students can apply to become a StudySphere tutor.</p>
+          </article>
+        </section>
+
+      </div>
+
+      <!-- Sidebar with small helper cards -->
+      <aside class="sidebar" aria-label="Secondary information">
+        <h2>Study Toolkit</h2>
+
+        <div class="side-card">
+          <h3>This week's focus</h3>
+          <ul>
+            <li>Finish the CS101 flexbox exercises</li>
+            <li>Review lecture notes for week 3</li>
+            <li>Attempt one timed mock exam</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h3>Quick links</h3>
+          <ul>
+            <li><a href="#resources">All learning resources</a></li>
+            <li><a href="#media">Video and audio library</a></li>
+            <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs (external)</a></li>
+            <li><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp (external)</a></li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h3>Need help?</h3>
+          <p>Email the student support team at
+            <a href="mailto:support@studysphere.edu.np">support@studysphere.edu.np</a>
+            and we will reply within one working day.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer with four link columns -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>StudySphere</h3>
+        <p>A student built learning resource platform for notes, tutorials and academic support.</p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#media">Media Library</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Accessibility statement</a></li>
+          <li><a href="#">How to contribute</a></li>
+          <li><a href="#">Report a broken link</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:support@studysphere.edu.np">support@studysphere.edu.np</a></li>
+          <li>Learning Commons, Block C</li>
+          <li>Mon to Fri, 9am to 5pm</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 StudySphere. Built for the Week 1 Workshop.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+</body>
+</html>
