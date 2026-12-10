@@ -1,0 +1,583 @@
+/* StudySphere stylesheet
+   Written by hand for the Week 1 workshop.
+   Order: variables, reset, base, header, hero, layout, cards,
+   media library, sidebar, footer, responsive tweaks. */
+
+/* Colour and spacing values I reuse everywhere */
+:root {
+  --ink: #1c2430;
+  --ink-soft: #4a5568;
+  --brand: #1d6f5c;
+  --brand-dark: #145043;
+  --brand-light: #e6f2ef;
+  --accent: #e08b3c;
+  --page: #f6f7f5;
+  --card: #ffffff;
+  --line: #d8ded9;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(28, 36, 48, 0.08);
+  --max-width: 1150px;
+}
+
+/* Reset a few defaults so spacing is predictable */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3,
+p, ul, figure {
+  margin: 0;
+}
+
+/* Base typography and page background */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--page);
+}
+
+h1 { font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.5rem; }
+h3 { font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.4rem; }
+
+p { color: var(--ink-soft); }
+
+a {
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* Visible keyboard focus so the site is usable without a mouse */
+a:focus-visible,
+button:focus-visible,
+video:focus-visible,
+audio:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard and screen reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Header and navigation.
+   Flexbox keeps the brand on the left and the menu on the right,
+   and lets the menu drop below the brand on small screens. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 2px solid var(--brand);
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-text p {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Navigation list uses flex-direction row and wraps on narrow screens */
+.main-nav ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+/* Hero section: text beside the photo on wide screens */
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1 1 320px;
+}
+
+.hero-text h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-text p {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.hero-figure {
+  flex: 1 1 320px;
+}
+
+.hero-figure img {
+  box-shadow: var(--shadow);
+}
+
+.hero-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn:hover,
+.btn:focus {
+  background: var(--brand-dark);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brand-dark);
+  border: 2px solid var(--brand);
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+  background: var(--brand-light);
+}
+
+/* Main layout.
+   CSS Grid puts the content column and the sidebar side by side.
+   The minmax(0, 1fr) part stops long words from blowing out the column. */
+.layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-intro {
+  margin-bottom: 1.25rem;
+  max-width: 62ch;
+}
+
+/* Card grid for resources.
+   auto-fit means the browser works out how many columns fit,
+   so I do not need a separate rule for every screen size. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(28, 36, 48, 0.14);
+  transform: translateY(-3px);
+}
+
+.card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+/* This card spans two columns on wide screens to break up the grid */
+.card--wide {
+  grid-column: span 2;
+}
+
+.card-link {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Course cards reuse .card and add a meta row for level + length */
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* "Course at a glance" panel - array_map + array_reduce output */
+.course-glance {
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--brand-light);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: 8px;
+}
+
+.course-glance h3 {
+  margin-bottom: 0.5rem;
+}
+
+.course-glance ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.course-glance .total-weeks {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.badge {
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Media library sits in a flex row and wraps on small screens */
+.media-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.media-item {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.media-item video,
+.media-item audio {
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+.media-item figcaption {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Announcements */
+.announcement {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.announcement:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.announcement time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* Sidebar cards */
+.sidebar h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.side-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.side-card ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.side-card li {
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.side-card li:last-child {
+  border-bottom: none;
+}
+
+.side-card p {
+  font-size: 0.92rem;
+  margin-top: 0.4rem;
+}
+
+/* Footer uses a four column grid that collapses on smaller screens */
+.site-footer {
+  background: var(--ink);
+  color: #e8ecea;
+  margin-top: 1rem;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+}
+
+.site-footer h3 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer p {
+  color: #b9c3bf;
+  font-size: 0.9rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.site-footer li {
+  margin-bottom: 0.35rem;
+}
+
+.site-footer a {
+  color: #cfe4de;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #fff;
+}
+
+/* Inline code used in the beginner section intro */
+code {
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #37424d;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* Tablet: sidebar moves under the content, footer becomes two columns */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card--wide {
+    grid-column: span 2;
+  }
+
+  .hero-text h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* Small tablet / large phone: the wide card stops spanning */
+@media (max-width: 650px) {
+  .card--wide {
+    grid-column: span 1;
+  }
+
+  .hero {
+    padding-top: 1.75rem;
+  }
+}
+
+/* Mobile: everything stacks, nav wraps, footer is one column */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .main-nav ul {
+    justify-content: flex-start;
+    gap: 0.2rem;
+  }
+
+  .main-nav a {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .hero-text h2 {
+    font-size: 1.45rem;
+  }
+
+  .section {
+    padding: 1.1rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding-top: 1.75rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
